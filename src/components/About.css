@@ -1,0 +1,13 @@
+/* About Section */
+#about {
+  background: linear-gradient(135deg, rgba(39, 12, 113, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+#about p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #ccc;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}

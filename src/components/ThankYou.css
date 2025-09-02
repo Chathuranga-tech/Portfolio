@@ -1,0 +1,48 @@
+.thank-you-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  background-color: #0d0d0d;
+  color: #fff;
+}
+
+.thank-you-card {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid #292929;
+  max-width: 400px;
+  width: 90%;
+}
+
+.thank-you-card h1 {
+  color: #4c9aff;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.thank-you-card p {
+  color: #ccc;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.back-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.back-btn:hover {
+  background: #0056b3;
+}
