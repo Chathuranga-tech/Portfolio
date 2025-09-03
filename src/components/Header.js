@@ -1,13 +1,19 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import './Header.css';
 
 const Header = () => {
   const [activeSection, setActiveSection] = useState('home');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'about', 'skills', 'projects', 'certifications', 'contact'];
       const scrollPosition = window.scrollY + 100;
+
+      // Check if scrolled for navbar styling
+      setIsScrolled(window.scrollY > 50);
 
       for (const section of sections) {
         const element = document.getElementById(section);
@@ -29,99 +35,130 @@ const Header = () => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+      // Close mobile menu after navigation
+      setIsMobileMenuOpen(false);
     }
   };
 
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skill' },
+    { id: 'projects', label: 'Project' },
+    { id: 'certifications', label: 'Certification' },
+    { id: 'contact', label: 'Contact' }
+  ];
+
   return (
-    <header>
+    <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <nav className="navbar" role="navigation" aria-label="Main navigation">
-        <h1 className="logo">Pubudhu Chathuranga</h1>
-        <ul className="nav-links" role="menubar">
-          <li role="none">
-            <a 
-              href="#home" 
-              className={activeSection === 'home' ? 'active' : ''}
-              role="menuitem"
-              aria-current={activeSection === 'home' ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('home');
-              }}
-            >
-              Home
-            </a>
-          </li>
-          <li role="none">
-            <a 
-              href="#about" 
-              className={activeSection === 'about' ? 'active' : ''}
-              role="menuitem"
-              aria-current={activeSection === 'about' ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('about');
-              }}
-            >
-              About
-            </a>
-          </li>
-          <li role="none">
-            <a 
-              href="#skills" 
-              className={activeSection === 'skills' ? 'active' : ''}
-              role="menuitem"
-              aria-current={activeSection === 'skills' ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('skills');
-              }}
-            >
-              Skills
-            </a>
-          </li>
-          <li role="none">
-            <a 
-              href="#projects" 
-              className={activeSection === 'projects' ? 'active' : ''}
-              role="menuitem"
-              aria-current={activeSection === 'projects' ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('projects');
-              }}
-            >
-              Projects
-            </a>
-          </li>
-          <li role="none">
-            <a 
-              href="#certifications" 
-              className={activeSection === 'certifications' ? 'active' : ''}
-              role="menuitem"
-              aria-current={activeSection === 'certifications' ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('certifications');
-              }}
-            >
-              Certifications
-            </a>
-          </li>
-          <li role="none">
-            <a 
-              href="#contact" 
-              className={activeSection === 'contact' ? 'active' : ''}
-              role="menuitem"
-              aria-current={activeSection === 'contact' ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('contact');
-              }}
-            >
-              Contact
-            </a>
-          </li>
+        <motion.h1 
+          className="logo"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          Pubudhu Chathuranga
+        </motion.h1>
+
+        {/* Desktop Navigation */}
+        <ul className="nav-links desktop-nav" role="menubar">
+          {navItems.map((item) => (
+            <li key={item.id} role="none">
+              <a 
+                href={`#${item.id}`}
+                className={activeSection === item.id ? 'active' : ''}
+                role="menuitem"
+                aria-current={activeSection === item.id ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.id);
+                }}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          className={`hamburger ${isMobileMenuOpen ? 'active' : ''}`}
+          onClick={toggleMobileMenu}
+          aria-label="Toggle mobile menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
+        >
+          <span className="hamburger-line"></span>
+          <span className="hamburger-line"></span>
+          <span className="hamburger-line"></span>
+        </button>
+
+        {/* Mobile Navigation Menu */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              className="mobile-menu-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={closeMobileMenu}
+            >
+              <motion.div
+                className="mobile-menu"
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="mobile-menu-header">
+                  <h2 className="mobile-logo">Pubudhu Chathuranga</h2>
+                  <button
+                    className="close-menu"
+                    onClick={closeMobileMenu}
+                    aria-label="Close mobile menu"
+                  >
+                    <span>×</span>
+                  </button>
+                </div>
+                <ul className="mobile-nav-links" role="menubar">
+                  {navItems.map((item) => (
+                    <motion.li 
+                      key={item.id} 
+                      role="none"
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: navItems.indexOf(item) * 0.1 }}
+                    >
+                      <a 
+                        href={`#${item.id}`}
+                        className={activeSection === item.id ? 'active' : ''}
+                        role="menuitem"
+                        aria-current={activeSection === item.id ? 'page' : undefined}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToSection(item.id);
+                        }}
+                      >
+                        {item.label}
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </header>
   );

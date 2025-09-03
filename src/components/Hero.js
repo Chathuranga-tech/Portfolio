@@ -7,9 +7,8 @@ const Hero = () => {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const roles = ["SLIATE Student", "Fullstack Developer", "Mobile App Developer"];
-
   useEffect(() => {
+    const roles = ["SLIATE Student", "Fullstack Developer", "Mobile App Developer"];
     const typeSpeed = isDeleting ? 50 : 100;
     const pauseTime = 1000;
 
@@ -29,7 +28,7 @@ const Hero = () => {
     }, typeSpeed);
 
     return () => clearTimeout(timeout);
-  }, [displayText, currentRoleIndex, isDeleting, roles]);
+  }, [displayText, currentRoleIndex, isDeleting]);
 
   const handleDownloadResume = () => {
     const link = document.createElement('a');

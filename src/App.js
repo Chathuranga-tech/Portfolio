@@ -20,12 +20,14 @@ function App() {
           <Route path="/" element={
             <>
               <Header />
-              <Hero />
-              <About />
-              <Skills />
-              <Projects />
-              <Certifications />
-              <Contact />
+              <main>
+                <Hero />
+                <About />
+                <Skills />
+                <Projects />
+                <Certifications />
+                <Contact />
+              </main>
             </>
           } />
           <Route path="/thank-you" element={<ThankYou />} />
