@@ -32,8 +32,8 @@ const Hero = () => {
 
   const handleDownloadResume = () => {
     const link = document.createElement('a');
-    link.href = '/D.M.P.S.Chathuranga - CV.pdf';
-    link.download = 'D.M.P.S.Chathuranga - CV.pdf';
+    link.href = '/D.M.P.S.Chathuranga.pdf';
+    link.download = 'D.M.P.S.Chathuranga.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -63,7 +63,7 @@ const Hero = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         <img 
-          src="/assets/profile.jpg" 
+          src="/assets/image.jpg" 
           alt="Pubudhu Chathuranga Profile" 
           loading="eager"
           width="250"

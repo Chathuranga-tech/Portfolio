@@ -4,14 +4,14 @@ import './Skills.css';
 
 const Skills = () => {
   const skills = [
-    { name: 'HTML', image: '/assets/html.png' },
+    { name: 'HTML', image: '/assets/html.jpg' },
     { name: 'CSS', image: '/assets/css.png' },
     { name: 'JavaScript', image: '/assets/js.png' },
     { name: 'Java', image: '/assets/java.png' },
     { name: 'Python', image: '/assets/python.png' },
     { name: 'Dart', image: '/assets/dart.png' },
     { name: 'Flutter', image: '/assets/flutter.png' },
-    { name: 'MongoDB', image: '/assets/mongo.jpeg' },
+    { name: 'MongoDB', image: '/assets/mongodb.png' },
     { name: 'Firebase', image: '/assets/fire.png' },
     { name: 'MySQL', image: '/assets/mysql.png' },
     { name: 'Node.js', image: '/assets/node.webp' },
